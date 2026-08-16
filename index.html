@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写作飞跃会 · 第八组 | 8疯学 AI</title>
+  <meta name="description" content="一群正在探索的年轻人——一边和现实较劲，一边把生活过出审美。">
+  <meta name="creative-medium" content="interactive-prototype">
+
+  <!-- 字体：站酷快乐体（展示）+ 思源黑体（正文） -->
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&family=ZCOOL+KuaiLe&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <span class="logo-emoji">✦</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">我们是谁</a>
+      <a href="#works">角色卡组</a>
+      <a href="#highlights">核心特点</a>
+      <a href="#connect" class="nav-cta">来找我们</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     区块1：首页 Hero
+     ============================================================ -->
+<section class="hero" id="hero" data-screen-label="01">
+  <video class="hero-video" autoplay muted loop playsinline poster="">
+    <source src="assets/video/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+
+  <!-- 贴纸装饰 -->
+  <div class="hero-stickers">
+    <img src="assets/stickers/sticker01.png" alt="" class="sticker sticker-s1 sticker-float">
+    <img src="assets/stickers/sticker05.png" alt="" class="sticker sticker-s2 sticker-float sticker-float-delay1">
+    <img src="assets/stickers/sticker09.png" alt="" class="sticker sticker-s3 sticker-float sticker-float-delay2">
+    <img src="assets/stickers/sticker13.png" alt="" class="sticker sticker-s4 sticker-float sticker-float-delay3">
+    <img src="assets/stickers/sticker17.png" alt="" class="sticker sticker-s5 sticker-float sticker-float-delay4">
+    <img src="assets/stickers/sticker03.png" alt="" class="sticker sticker-s6 sticker-float">
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-title reveal">"8"疯学 AI</h1>
+    <p class="hero-subtitle reveal reveal-delay1">
+      —— 一群「正在探索」的年轻人
+    </p>
+  </div>
+
+  <a href="#about" class="scroll-hint">
+    <span>向下滑动认识我们</span>
+    <div class="arrow"></div>
+  </a>
+</section>
+
+<!-- ============================================================
+     区块2：我们是谁
+     顺序：成员墙 → 相似的你 → 不同的你
+     ============================================================ -->
+<section class="section about-section" id="about" data-screen-label="02">
+  <div class="container">
+    <h2 class="section-title reveal">我们是谁</h2>
+    <p class="section-subtitle reveal reveal-delay1">一群正在探索的年轻人</p>
+
+    <!-- 2.1 成员墙 -->
+    <div class="members-subsection" id="membersSub">
+      <h3 class="section-subheading reveal" style="font-size: 32px;">成员墙</h3>
+
+      <!-- 卡牌协同玩法引导 -->
+      <div class="synergy-hint reveal reveal-delay1">
+        <span class="synergy-hint-icon">🎴</span>
+        <span class="synergy-hint-text">点选多位成员，触发卡组协同效果 ✨</span>
+      </div>
+
+      <!-- 协同操作条 -->
+      <div class="synergy-bar reveal reveal-delay1" id="synergyBar">
+        <div class="synergy-count" id="synergyCount">已选 0 位成员</div>
+        <div class="synergy-actions">
+          <button class="synergy-btn synergy-clear" id="synergyClear" disabled>清空选择</button>
+          <button class="synergy-btn synergy-trigger" id="synergyTrigger" disabled>触发协同 ▸</button>
+        </div>
+      </div>
+
+      <!-- 筛选标签 -->
+      <div class="filter-bar reveal reveal-delay2" id="filterBar">
+        <button class="filter-btn active" data-filter="all">全部 <span class="count">30</span></button>
+        <button class="filter-btn" data-filter="content">内容创作组 <span class="count">16</span></button>
+        <button class="filter-btn" data-filter="tech">技术探索组 <span class="count">14</span></button>
+        <button class="filter-btn" data-filter="travel">旅行探索组 <span class="count">19</span></button>
+        <button class="filter-btn" data-filter="art">艺术审美组 <span class="count">26</span></button>
+        <button class="filter-btn" data-filter="sports">运动生活组 <span class="count">14</span></button>
+        <button class="filter-btn" data-filter="lang">语言文化组 <span class="count">11</span></button>
+      </div>
+
+      <!-- 成员卡片网格 -->
+      <div class="member-grid" id="memberGrid">
+        <!-- JS 渲染 -->
+      </div>
+    </div>
+
+    <!-- 2.2 茫茫人海 遇见相似的你 -->
+    <div class="similar-section">
+      <h3 class="section-subheading reveal" style="font-size: 36px;">茫茫人海 遇见相似的你</h3>
+      <p class="section-subtitle reveal reveal-delay1">原来我们都在同一条路上</p>
+
+      <div class="similar-grid">
+        <div class="similar-card reveal">
+          <div class="similar-icon">🏙️</div>
+          <h4 class="similar-title">沪港一家亲</h4>
+          <p class="similar-desc">我们的学校都位于上海or香港</p>
+        </div>
+        <div class="similar-card reveal reveal-delay1">
+          <div class="similar-icon">🎯</div>
+          <h4 class="similar-title">目标明确</h4>
+          <p class="similar-desc">当目标明确的时候，我们都能更高效的完成任务</p>
+        </div>
+        <div class="similar-card reveal reveal-delay2">
+          <div class="similar-icon">🌈</div>
+          <h4 class="similar-title">满满生命力</h4>
+          <p class="similar-desc">我们追剧、旅行、运动、做饭、都在用不同色彩填满自己的生活</p>
+        </div>
+        <div class="similar-card reveal">
+          <div class="similar-icon">🌱</div>
+          <h4 class="similar-title">人生探索期</h4>
+          <p class="similar-desc">从高中走入大学，从本科步入研究生，从学生步入职场，都在摸索人生的方向</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.3 茫茫人海 遇见不同的你 -->
+    <div class="difference-section">
+      <h3 class="section-subheading reveal" style="font-size: 36px;">茫茫人海 遇见不同的你</h3>
+      <p class="section-subtitle reveal reveal-delay1">不一样的我们，碰出更亮的火花</p>
+
+      <div class="diff-grid">
+        <div class="diff-card-wrap reveal">
+          <div class="diff-card" data-diff="0">
+            <div class="diff-card-face diff-front">
+              <div class="diff-icon">📚</div>
+              <h4>学科背景不同</h4>
+              <p>传播、医学、建筑、生物、软件工程……</p>
+              <div class="diff-hint">点击看优势 →</div>
+            </div>
+            <div class="diff-card-face diff-back">
+              <div class="diff-super">✨ 带来的优势</div>
+              <h4>多元方案</h4>
+              <p>能够提供更多元的解决方案</p>
+              <div class="diff-hint back">← 点回去</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diff-card-wrap reveal reveal-delay1">
+          <div class="diff-card" data-diff="1">
+            <div class="diff-card-face diff-front">
+              <div class="diff-icon">🎧</div>
+              <h4>倾听 vs 表达</h4>
+              <p>有人善于倾听梳理，有人善于输出表达</p>
+              <div class="diff-hint">点击看优势 →</div>
+            </div>
+            <div class="diff-card-face diff-back">
+              <div class="diff-super">✨ 带来的优势</div>
+              <h4>分工明确</h4>
+              <p>更明确的分工，更快形成方案</p>
+              <div class="diff-hint back">← 点回去</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diff-card-wrap reveal reveal-delay2">
+          <div class="diff-card" data-diff="2">
+            <div class="diff-card-face diff-front">
+              <div class="diff-icon">⚖️</div>
+              <h4>效率 vs 完美</h4>
+              <p>有人遵循效率至上，有人力求做到最好</p>
+              <div class="diff-hint">点击看优势 →</div>
+            </div>
+            <div class="diff-card-face diff-back">
+              <div class="diff-super">✨ 带来的优势</div>
+              <h4>平衡之道</h4>
+              <p>在效率和效果之间达到平衡</p>
+              <div class="diff-hint back">← 点回去</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 装饰贴纸 -->
+  <img src="assets/stickers/sticker07.png" alt="" class="sticker sticker-float" style="top: 10%; left: 3%; width: 55px; --rotation: -10deg;">
+  <img src="assets/stickers/sticker11.png" alt="" class="sticker sticker-float sticker-float-delay2" style="top: 40%; right: 4%; width: 50px; --rotation: 15deg;">
+  <img src="assets/stickers/sticker15.png" alt="" class="sticker sticker-float sticker-float-delay1" style="bottom: 15%; left: 5%; width: 45px; --rotation: -20deg;">
+</section>
+
+<!-- ============================================================
+     区块3：共创作品 / 角色卡组
+     ============================================================ -->
+<section class="section works-section" id="works" data-screen-label="03">
+  <div class="container">
+    <h2 class="section-title reveal">角色卡组</h2>
+    <p class="section-subtitle reveal reveal-delay1">我们的"出道物料"——悬停翻面看描述</p>
+
+    <div class="cards-intro reveal">
+      <p>六张角色卡，六种协作特质</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="role-card-wrap reveal">
+        <div class="role-card">
+          <div class="role-card-face role-card-front">
+            <img src="assets/cards/card1.png" alt="提示词魔法师">
+            <div class="role-card-title">提示词魔法师</div>
+          </div>
+          <div class="role-card-face role-card-back">
+            <h3>提示词魔法师</h3>
+            <p>别人敲指令像查字典，他敲指令像写诗，AI总能交出超出预期的"命题作文"。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card-wrap reveal reveal-delay1">
+        <div class="role-card">
+          <div class="role-card-face role-card-front">
+            <img src="assets/cards/card2.png" alt="故事裁缝">
+            <div class="role-card-title">故事裁缝</div>
+          </div>
+          <div class="role-card-face role-card-back">
+            <h3>故事裁缝</h3>
+            <p>再干巴巴的结论，经她重新缝合开头、冲突和收尾，都能让听众在最后一页自动鼓掌。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card-wrap reveal reveal-delay2">
+        <div class="role-card">
+          <div class="role-card-face role-card-front">
+            <img src="assets/cards/card3.png" alt="最后一公里质检员">
+            <div class="role-card-title">最后一公里质检员</div>
+          </div>
+          <div class="role-card-face role-card-back">
+            <h3>最后一公里质检员</h3>
+            <p>所有人都说"差不多了"，他默默圈出三个错别字、两处数据口径和一个对齐偏差，然后说"现在可以了"。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card-wrap reveal">
+        <div class="role-card">
+          <div class="role-card-face role-card-front">
+            <img src="assets/cards/card4.png" alt="知识拾荒者">
+            <div class="role-card-title">知识拾荒者</div>
+          </div>
+          <div class="role-card-face role-card-back">
+            <h3>知识拾荒者</h3>
+            <p>散落在聊天记录、邮件和草稿纸上的碎片，到TA手里就变成了整齐的"证据链""灵感库"。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card-wrap reveal reveal-delay1">
+        <div class="role-card">
+          <div class="role-card-face role-card-front">
+            <img src="assets/cards/card5.png" alt="策略领航员">
+            <div class="role-card-title">策略领航员</div>
+          </div>
+          <div class="role-card-face role-card-back">
+            <h3>策略领航员</h3>
+            <p>讨论还在迷雾中，她已经画出了三条可能路径，并标出了每条路上的"坑"与"捷径"。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card-wrap reveal reveal-delay2">
+        <div class="role-card">
+          <div class="role-card-face role-card-front">
+            <img src="assets/cards/card6.png" alt="视觉修辞师">
+            <div class="role-card-title">视觉修辞师</div>
+          </div>
+          <div class="role-card-face role-card-back">
+            <h3>视觉修辞师</h3>
+            <p>当内容还在打架，TA已用字号、留白和色彩，让每一页PPT都学会"自己说话"。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="card-hint reveal">
+      <span class="hint-arrow">👉</span>
+      把鼠标移到卡牌上翻面看看
+    </p>
+  </div>
+
+  <!-- 装饰贴纸 -->
+  <img src="assets/stickers/sticker04.png" alt="" class="sticker sticker-float" style="top: 12%; left: 4%; width: 50px; --rotation: -12deg;">
+  <img src="assets/stickers/sticker08.png" alt="" class="sticker sticker-float sticker-float-delay1" style="top: 30%; right: 3%; width: 55px; --rotation: 18deg;">
+  <img src="assets/stickers/sticker12.png" alt="" class="sticker sticker-float sticker-float-delay3" style="bottom: 15%; left: 6%; width: 45px; --rotation: -8deg;">
+  <img src="assets/stickers/sticker16.png" alt="" class="sticker sticker-float sticker-float-delay2" style="bottom: 25%; right: 5%; width: 50px; --rotation: 10deg;">
+</section>
+
+<!-- ============================================================
+     区块4：核心特点（团队追求 + 协作约定）
+     ============================================================ -->
+<section class="section highlights-section" id="highlights" data-screen-label="04">
+  <div class="container">
+    <h2 class="section-title reveal">核心特点</h2>
+    <p class="section-subtitle reveal reveal-delay1">我们想被世界记住的样子</p>
+
+    <!-- 4.1 团队追求 -->
+    <div class="vision-box reveal reveal-delay2">
+      <div class="vision-stickers">
+        <img src="assets/stickers/sticker02.png" alt="" class="sticker sticker-vs1">
+        <img src="assets/stickers/sticker14.png" alt="" class="sticker sticker-vs2">
+        <img src="assets/stickers/sticker06.png" alt="" class="sticker sticker-vs3">
+      </div>
+      <div class="vision-title">
+        我们希望<span class="vision-accent">因为最富有创造力</span>而被记住
+      </div>
+      <div class="vision-sub">
+        <p>✨ 我们准备在三次作业中呈现三种完全不同的视觉风格</p>
+        <p>✍️ 不对现有的模板照搬照抄，而是根据每一位成员的特点进行提炼整合</p>
+      </div>
+    </div>
+
+    <!-- 4.2 协作约定 -->
+    <div class="pact-section-new">
+      <h3 class="section-subheading reveal" style="font-size: 32px;">三条温柔协作约定</h3>
+      <p class="section-subtitle reveal reveal-delay1">让每个人都被看见、被记住、被接纳</p>
+
+      <div class="pact-cards-new">
+        <div class="pact-card-new reveal">
+          <div class="pact-num">01</div>
+          <div class="pact-text-new">每个人都尽自己所能<br>积极发表自己的意见</div>
+        </div>
+        <div class="pact-card-new reveal reveal-delay1">
+          <div class="pact-num">02</div>
+          <div class="pact-text-new">反驳他人观点时保持平和<br>给出具体依据，鼓励思维碰撞</div>
+        </div>
+        <div class="pact-card-new reveal reveal-delay2">
+          <div class="pact-num">03</div>
+          <div class="pact-text-new">理解大家但提前告知<br>发现掉队及时询问并调整安排</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 装饰贴纸 -->
+  <img src="assets/stickers/sticker03.png" alt="" class="sticker sticker-float" style="top: 8%; right: 5%; width: 50px; --rotation: -15deg;">
+  <img src="assets/stickers/sticker16.png" alt="" class="sticker sticker-float sticker-float-delay2" style="top: 45%; left: 2%; width: 50px; --rotation: 10deg;">
+  <img src="assets/stickers/sticker10.png" alt="" class="sticker sticker-float sticker-float-delay1" style="bottom: 12%; right: 6%; width: 50px; --rotation: 12deg;">
+</section>
+
+<!-- ============================================================
+     区块5：连接我们
+     ============================================================ -->
+<section class="section connect-section" id="connect" data-screen-label="05">
+  <div class="container">
+    <h2 class="section-title reveal">来找我们</h2>
+    <p class="section-subtitle reveal reveal-delay1">双向奔赴，从一次打招呼开始</p>
+
+    <!-- CTA -->
+    <div class="cta-box reveal reveal-delay2">
+      <div class="cta-stickers">
+        <img src="assets/stickers/sticker01.png" alt="" class="sticker sticker-cta1 sticker-float">
+        <img src="assets/stickers/sticker05.png" alt="" class="sticker sticker-cta2 sticker-float sticker-float-delay1">
+        <img src="assets/stickers/sticker09.png" alt="" class="sticker sticker-cta3 sticker-float sticker-float-delay2">
+      </div>
+      <h3>欢迎来找我们玩！</h3>
+      <p>想认识、想合作、想聊聊天——都可以</p>
+      <a href="#" class="cta-btn" id="ctaBtn">来找我们 👋</a>
+    </div>
+  </div>
+
+  <!-- 装饰贴纸 -->
+  <img src="assets/stickers/sticker17.png" alt="" class="sticker sticker-float" style="top: 8%; right: 5%; width: 50px; --rotation: -15deg;">
+  <img src="assets/stickers/sticker07.png" alt="" class="sticker sticker-float sticker-float-delay2" style="top: 50%; left: 2%; width: 60px; --rotation: 10deg;">
+  <img src="assets/stickers/sticker13.png" alt="" class="sticker sticker-float sticker-float-delay1" style="bottom: 10%; right: 8%; width: 45px; --rotation: -5deg;">
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>写作飞跃会 高光圆桌会</p>
+</footer>
+
+<!-- 协同 Buff 弹窗 -->
+<div class="synergy-modal" id="synergyModal">
+  <div class="synergy-modal-content">
+    <button class="synergy-modal-close" id="synergyClose">✕</button>
+    <div class="synergy-modal-header">
+      <div class="synergy-modal-title">
+        <span class="synergy-modal-icon">🎴</span>
+        <h3>卡组协同效果</h3>
+      </div>
+      <p class="synergy-modal-subtitle" id="synergySelected"></p>
+    </div>
+    <div class="synergy-buffs-list" id="synergyBuffsList"></div>
+    <div class="synergy-empty" id="synergyEmpty">
+      <div class="synergy-empty-icon">🔍</div>
+      <p>这组搭配还在探索中，试试其他组合～</p>
+    </div>
+  </div>
+</div>
+
+<!-- 联络官弹窗 -->
+<div class="contact-modal" id="contactModal">
+  <div class="contact-modal-content">
+    <button class="contact-modal-close" id="contactClose">✕</button>
+    <div class="contact-sticker-top">
+      <img src="assets/stickers/sticker01.png" alt="">
+    </div>
+    <div class="contact-avatar">D</div>
+    <h3 class="contact-name">Daniel</h3>
+    <p class="contact-role">第八组 · 联络官</p>
+    <div class="contact-wx-box">
+      <span class="contact-wx-label">微信号</span>
+      <span class="contact-wx-id" id="contactWxId">Daniel-Li886</span>
+    </div>
+    <button class="contact-copy-btn" id="contactCopyBtn">📋 复制微信号</button>
+    <p class="contact-tip">想认识、想合作、想聊聊天——加联络官微信拉你进群～</p>
+    <div class="contact-sticker-bottom">
+      <img src="assets/stickers/sticker05.png" alt="">
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
