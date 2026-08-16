@@ -210,17 +210,20 @@ let pageIndex = 0;
 let introStarted = false;
 
 function showPage(i) {
-  if (i < 0 || i >= PAGE_IDS.length || i === pageIndex) return;
+  if (i < 0 || i >= PAGE_IDS.length) return;
+  const same = i === pageIndex;
   const cur = document.getElementById(PAGE_IDS[pageIndex]);
   const nxt = document.getElementById(PAGE_IDS[i]);
-  if (cur) cur.classList.remove('active');
-  if (nxt) {
-    nxt.classList.add('active');
-    nxt.scrollTop = 0;
-    // 强制点亮本页的入场动画元素
-    nxt.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+  if (!same) {
+    if (cur) cur.classList.remove('active');
+    if (nxt) {
+      nxt.classList.add('active');
+      nxt.scrollTop = 0;
+      // 强制点亮本页的入场动画元素
+      nxt.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+    }
+    pageIndex = i;
   }
-  pageIndex = i;
 
   // 导航栏：内容页显示半透明背景
   const nav = document.getElementById('topNav');
@@ -229,6 +232,10 @@ function showPage(i) {
   // “点击屏幕任意位置继续”提示：首页/我们是谁/角色卡组/核心特点显示
   const cont = document.getElementById('pageContinue');
   if (cont) cont.style.display = (i === 0 || (i >= 2 && i <= 4)) ? 'flex' : 'none';
+
+  // 回到首页按钮：内容页显示
+  const homeBtn = document.getElementById('homeBtn');
+  if (homeBtn) homeBtn.style.display = i >= 2 ? 'flex' : 'none';
 }
 
 function initPagination() {
@@ -252,6 +259,8 @@ function initPagination() {
   });
   const logo = document.querySelector('.nav-logo');
   if (logo) logo.addEventListener('click', () => showPage(0));
+  const homeBtn = document.getElementById('homeBtn');
+  if (homeBtn) homeBtn.addEventListener('click', () => showPage(0));
 
   // 初始状态
   showPage(0);
@@ -286,17 +295,17 @@ const members = [
   { name: '小0',      tag: '松弛旅行者——研0 gap满足，重庆人爱火锅，慢热i人',                     groups: ['travel', 'art', 'sports', 'academic'], status: 'academic' },
   { name: '小e',      tag: '跳舞写作者——保上梦校，kpop路演+同人写作+摄影，中国制霸地图',       groups: ['content', 'travel', 'art', 'sports', 'academic'], status: 'academic' },
   { name: 'Cathy多宝鱼', tag: '香港黑客松——DIY申到港中文，想做给HR看的个人网站，想学粤语',    groups: ['tech', 'art', 'lang', 'academic'], status: 'academic' },
-  { name: '心美Maisie', tag: '临床研究+健身——爱大海，想财富自由',                              groups: ['travel', 'art', 'sports'], status: 'work' },
+  { name: '心美Maisie', tag: '临床研究+健身——爱大海，想财富自由',                              groups: ['travel', 'art', 'sports', 'academic'], status: 'academic' },
   { name: '孙莹磊',   tag: '未成年探险家——独自去多城，想搭AI错题集，零基础学AI',                groups: ['tech', 'travel', 'art', 'lang'], status: 'explore' },
   { name: '佘婕柔',   tag: '外企实习生——学cpa/ai，申港硕，真诚有趣',                           groups: ['content', 'tech', 'travel', 'art', 'work'], status: 'work' },
-  { name: 'Elaine',   tag: '数学系环球客——去过4大洲，学潜水，本科直接就业',                    groups: ['tech', 'travel', 'art', 'sports', 'lang', 'work'], status: 'work' },
+  { name: 'Elaine',   tag: '数学系环球客——去过4大洲，学潜水，本科直接就业',                    groups: ['travel', 'art', 'sports', 'lang', 'work'], status: 'work' },
   { name: 'even',     tag: '人形许愿池——双创+雅思，想做中文发音评估网站，申UCL',              groups: ['tech', 'travel', 'art', 'lang', 'academic'], status: 'academic' },
-  { name: 'Faye',     tag: '西北旅人——上海美食通，悄悄焦虑三年后工作',                         groups: ['travel', 'art', 'sports', 'academic'], status: 'work' },
-  { name: 'Tink',     tag: '审美野心家——追番四件套，想做审美超厉害的人，财来财来',             groups: ['content', 'tech', 'travel', 'art', 'work'], status: 'explore' },
+  { name: 'Faye',     tag: '西北旅人——上海美食通，悄悄焦虑三年后工作',                         groups: ['travel', 'art', 'sports', 'academic'], status: 'academic' },
+  { name: 'Tink',     tag: '审美野心家——追番四件套，想做审美超厉害的人，财来财来',             groups: ['content', 'tech', 'travel', 'art', 'work'], status: 'work' },
   { name: '小秋',     tag: '反AI法语跑者——运营小红书，爱做饭，深度思考',                       groups: ['content', 'tech', 'art', 'sports', 'lang'], status: 'explore' },
   { name: '七七',     tag: '多语导游预备——练车+字幕+导游，内耗但不深夜emo',                    groups: ['content', 'travel', 'art', 'lang'], status: 'explore' },
-  { name: '思睿',     tag: 'livehouse依赖——去台湾交换，想走出舒适圈做作品集',                 groups: ['travel', 'art', 'sports', 'lang'], status: 'explore' },
-  { name: 'Scarlett', tag: '准大一焦虑者——学德语，怕第一学历，想进外企旅行',                   groups: ['tech', 'travel', 'art', 'lang'], status: 'academic' },
+  { name: '思睿',     tag: 'livehouse依赖——去台湾交换，想走出舒适圈做作品集',                 groups: ['travel', 'art', 'sports', 'lang', 'academic'], status: 'academic' },
+  { name: 'Scarlett', tag: '准大一焦虑者——学德语，怕第一学历，想进外企旅行',                   groups: ['tech', 'travel', 'art', 'lang', 'work'], status: 'work' },
   { name: '鱼子酱',   tag: '香港新移民——找实习租房，拍vlog，i但愿认识人',                      groups: ['content', 'travel', 'art', 'work'], status: 'work' },
   { name: '微风',     tag: '问题拆解者——找工作循环中，爱自然聊天，问题导向各展所长',           groups: ['content', 'tech', 'travel', 'art', 'sports', 'work'], status: 'work' },
   { name: '之语',     tag: '手机摄影师——用花换祝福，想拍电影短片，烧饭ing',                    groups: ['content', 'travel', 'art', 'lang'], status: 'explore' },
@@ -305,7 +314,7 @@ const members = [
   { name: '林沐阳',   tag: '简历求职者——去台湾跨年，尊重彼此',                                 groups: ['travel', 'lang', 'work'], status: 'work' },
   { name: 'Daniel',   tag: '黄金珍奶喵——科研+临床，想做温暖医疗，work life balance',          groups: ['tech', 'art', 'sports', 'academic'], status: 'academic' },
   { name: '碳碳87',   tag: '音游设计冲奖——学剪辑，想考研，爱犯病搞抽象',                       groups: ['content', 'tech', 'art', 'academic'], status: 'academic' },
-  { name: '阿拉蜡笔', tag: '独走15城战士——搓工具骂AI，跆拳道武术，冲大厂',                     groups: ['tech', 'travel', 'sports', 'work'], status: 'explore' },
+  { name: '阿拉蜡笔', tag: '独走15城战士——搓工具骂AI，跆拳道武术，冲大厂',                     groups: ['tech', 'travel', 'sports', 'work'], status: 'work' },
   { name: '树莓',     tag: '艺术治疗跑者——备战铁三，钩织攀岩，想有自己房间',                   groups: ['content', 'travel', 'art', 'sports'], status: 'explore' },
   { name: '小猫咪',   tag: '名片墙待补充', groups: [], status: '' },
   { name: '蒋逸雯',   tag: '绣球花手作——帕梅拉+美剧，苦练胡闹厨房单人全三星',                 groups: ['art', 'sports', 'lang'], status: 'explore' },
@@ -366,14 +375,17 @@ function renderMembers(filter = 'all') {
     card.dataset.name = m.name;
     if (selected.has(m.name)) card.classList.add('selected');
     if (m.status === 'explore') card.classList.add('explore-card');
+    if (m.status === 'academic') card.classList.add('academic-card');
+    if (m.status === 'work') card.classList.add('work-card');
     card.style.animationDelay = `${i * 0.03}s`;
     const tapeRot = (Math.random() * 10 - 5).toFixed(1);
     card.style.setProperty('--tape-rotation', `${tapeRot}deg`);
 
     const initial = (m.name.startsWith('小') && m.name.length > 1) ? m.name.charAt(1) : m.name.charAt(0);
-    const statusTag = m.status === 'explore'
-      ? '<span class="status-tag status-explore">生涯探索期</span>'
-      : '';
+    let statusTag = '';
+    if (m.status === 'explore') statusTag = '<span class="status-tag status-explore">生涯探索期</span>';
+    else if (m.status === 'academic') statusTag = '<span class="status-tag status-academic">学术深造</span>';
+    else if (m.status === 'work') statusTag = '<span class="status-tag status-work">职场实战</span>';
     const checkIcon = '<div class="card-check">✓</div>';
 
     card.innerHTML = `
