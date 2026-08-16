@@ -75,18 +75,22 @@ function initSfx() {
   document.addEventListener('click', (e) => {
     const el = e.target && e.target.closest ? e.target.closest('button, a, .member-card, .diff-card, .role-card, .scroll-hint') : null;
     if (!el) return;
-    // 差异卡点击是翻转 → 播放翻牌音
-    if (el.closest('.diff-card')) {
+    // 差异卡 / 角色卡点击是翻转 → 播放翻牌音
+    if (el.closest('.diff-card') || el.closest('.role-card')) {
       playFlipSfx();
       return;
     }
     playClickSfx();
   }, true);
 
-  // 角色卡：悬停翻面（进入/离开都播放翻牌音）
+  // 角色卡：悬停翻面 + 点击/触摸翻面（都播放翻牌音）
   document.querySelectorAll('.role-card').forEach((card) => {
     card.addEventListener('mouseenter', playFlipSfx);
     card.addEventListener('mouseleave', playFlipSfx);
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+      playFlipSfx();
+    });
   });
 }
 

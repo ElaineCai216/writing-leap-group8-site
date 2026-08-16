@@ -869,7 +869,8 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
 }
 
-.role-card-wrap:hover .role-card {
+.role-card-wrap:hover .role-card,
+.role-card.flipped {
   transform: rotateY(180deg);
 }
 
@@ -884,7 +885,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .role-card-front {
-  position: relative;
+  position: absolute;
 }
 
 .role-card-front img {
@@ -898,15 +899,16 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 16%;
+  bottom: 15%;
   text-align: center;
   font-family: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', STSong, SimSun, serif;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 900;
   color: #482860;
-  letter-spacing: 2px;
-  padding: 0 10px;
-  line-height: 1.3;
+  letter-spacing: 1px;
+  padding: 0 8px;
+  line-height: 1.25;
+  white-space: nowrap;
   pointer-events: none;
   z-index: 2;
 }
