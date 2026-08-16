@@ -2430,3 +2430,177 @@ html, body { height: 100%; overflow: hidden; }
   .about-slogan-text { font-size: 18px; }
   .about-slogan { padding: 16px 20px; }
 }
+
+
+/* ============================================================
+   首页标题下灰色简介小字
+   ============================================================ */
+.intro-sub {
+  margin-top: 18px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #9B8FAA;
+  font-weight: 500;
+}
+
+/* ============================================================
+   角色卡背：类型标签 + 查看成员按钮
+   ============================================================ */
+.role-card-back {
+  gap: 10px;
+}
+
+.role-card-type {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #9B5DE5;
+  background: rgba(155, 93, 229, 0.12);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.role-members-btn {
+  margin-top: 6px;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E8679C, #9B5DE5);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(72, 40, 96, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.role-members-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 24px rgba(72, 40, 96, 0.3);
+}
+
+/* ============================================================
+   角色成员弹窗
+   ============================================================ */
+.role-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: rgba(58, 40, 80, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.role-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.role-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #fffdf7;
+  border-radius: 24px;
+  padding: 30px 28px;
+  box-shadow: 0 26px 70px rgba(40, 20, 60, 0.35);
+  text-align: center;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+.role-modal.show .role-modal-content {
+  transform: none;
+}
+
+.role-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(72, 40, 96, 0.08);
+  color: #6B5B7A;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.role-modal-close:hover {
+  background: rgba(72, 40, 96, 0.16);
+}
+
+.role-modal-type {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #9B5DE5;
+  background: rgba(155, 93, 229, 0.12);
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.role-modal-content h3 {
+  font-family: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', STSong, SimSun, serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #482860;
+  margin-bottom: 10px;
+}
+
+#roleModalDesc {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #6B5B7A;
+  margin-bottom: 18px;
+}
+
+.role-modal-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #9B8FAA;
+  margin-bottom: 12px;
+}
+
+.role-modal-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.role-member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(224, 207, 240, 0.35);
+  border: 1px solid #E0CFF0;
+  color: #482860;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.role-member-chip .chip-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E8679C, #9B5DE5);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

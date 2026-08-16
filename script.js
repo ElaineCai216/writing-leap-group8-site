@@ -326,6 +326,56 @@ function startIntro() {
   }, 950);
 }
 
+
+// ============================================================
+// 角色成员数据 & 查看成员弹窗
+// ============================================================
+const roleData = {
+  '提示词魔法师': { type: 'AI工具操作', desc: '别人敲指令像查字典，他敲指令像写诗，AI总能交出超出预期的"命题作文"。', members: ['思睿', '孙莹磊', '之语', '碳碳87', 'Elaine'] },
+  '故事裁缝': { type: '展示与表达', desc: '再干巴巴的结论，经她重新缝合开头、冲突和收尾，都能让听众在最后一页自动鼓掌。', members: ['小e'] },
+  '最后一公里质检员': { type: '品控与细节', desc: '所有人都说"差不多了"，他默默圈出三个错别字、两处数据口径和一个对齐偏差，然后说"现在可以了"。', members: ['七七', 'Scarlett', '小曹'] },
+  '知识拾荒者': { type: '资料与整理', desc: '散落在聊天记录、邮件和草稿纸上的碎片，到她手里就变成了整齐的"证据链"和"灵感库"。', members: ['佘婕柔', '小树', '心美Maisie', '香菜'] },
+  '策略领航员': { type: '思路与策略', desc: '讨论还在迷雾中，她已经画出了三条可能路径，并标出了每条路上的"坑"与"捷径"。', members: ['Kyoha', 'Cathy多宝鱼', '微风', '树莓'] },
+  '视觉修辞师': { type: '视觉与排版', desc: '当内容还在打架，她已用字号、留白和色彩，让每一页PPT都学会"自己说话"。', members: ['小秋', '达达达达', '王媛', '小0', '蒋逸雯'] },
+};
+
+function avatarInitial(name) {
+  return (name.startsWith('小') && name.length > 1) ? name.charAt(1) : name.charAt(0);
+}
+
+function initRoleMembers() {
+  document.querySelectorAll('.role-members-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const role = btn.dataset.role;
+      const d = roleData[role];
+      if (!d) return;
+      document.getElementById('roleModalType').textContent = d.type;
+      document.getElementById('roleModalTitle').textContent = role;
+      document.getElementById('roleModalDesc').textContent = d.desc;
+      const list = document.getElementById('roleModalMembers');
+      list.innerHTML = '';
+      d.members.forEach(name => {
+        const chip = document.createElement('div');
+        chip.className = 'role-member-chip';
+        chip.innerHTML = '<span class="chip-avatar">' + avatarInitial(name) + '</span><span>' + name + '</span>';
+        list.appendChild(chip);
+      });
+      document.getElementById('roleModal').classList.add('show');
+    });
+  });
+  const close = document.getElementById('roleClose');
+  if (close) close.addEventListener('click', closeRoleModal);
+  const modal = document.getElementById('roleModal');
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeRoleModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRoleModal(); });
+}
+
+function closeRoleModal() {
+  const m = document.getElementById('roleModal');
+  if (m) m.classList.remove('show');
+}
+
 // ---------- 成员数据（兴趣小组 + 生涯探索期 以用户文档为准） ----------
 const members = [
   { name: '小树',     tag: '观察者/写作者——爱人物传记与女性主义，想复活小红书，家门口三棵玉兰树', groups: ['content', 'sports'], status: 'explore' },
@@ -675,6 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
   initPagination();
   initSfx();
+  initRoleMembers();
   initHeroVideo();
   initBgm();
   updateSynergyBar();
