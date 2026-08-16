@@ -102,21 +102,46 @@ function initHeroVideo() {
   const v = document.querySelector('.hero-video');
   if (!v) return;
   v.loop = true;
+  v.setAttribute('loop', '');
+  v.setAttribute('muted', '');
   v.muted = true;
   v.defaultMuted = true;
   v.playsInline = true;
+  v.setAttribute('playsinline', '');
+  v.setAttribute('autoplay', '');
+  v.setAttribute('preload', 'auto');
+  v.preload = 'auto';
+
+  let playing = false;
   const forcePlay = () => {
+    if (playing) return;
     const p = v.play();
-    if (p && p.catch) p.catch(() => {});
+    if (p && p.then) {
+      p.then(() => { playing = true; }).catch(() => {});
+    } else if (p && p.catch) {
+      p.catch(() => {});
+    }
   };
-  // 一旦被暂停/播完立即恢复播放
-  v.addEventListener('pause', forcePlay);
-  v.addEventListener('ended', forcePlay);
-  // 切回本标签页时恢复播放
+
+  v.addEventListener('loadeddata', forcePlay);
+  v.addEventListener('canplay', forcePlay);
+  v.addEventListener('play', () => { playing = true; });
+  v.addEventListener('pause', () => { playing = false; forcePlay(); });
+  v.addEventListener('ended', () => { playing = false; forcePlay(); });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && v.paused) forcePlay();
+    if (!document.hidden) forcePlay();
   });
+  // 首次用户交互也尝试恢复播放（兼容 Safari / 部分浏览器的自动播放限制）
+  const onGesture = () => forcePlay();
+  document.addEventListener('pointerdown', onGesture);
+  document.addEventListener('touchstart', onGesture);
+
+  v.load();
   forcePlay();
+  // 多轮兜底：数据未就绪或策略拦截时反复重试
+  setTimeout(forcePlay, 1200);
+  setTimeout(forcePlay, 3000);
+  setTimeout(forcePlay, 6000);
 }
 
 // ============================================================
@@ -345,7 +370,7 @@ function renderMembers(filter = 'all') {
     const tapeRot = (Math.random() * 10 - 5).toFixed(1);
     card.style.setProperty('--tape-rotation', `${tapeRot}deg`);
 
-    const initial = m.name.charAt(0);
+    const initial = (m.name.startsWith('小') && m.name.length > 1) ? m.name.charAt(1) : m.name.charAt(0);
     const statusTag = m.status === 'explore'
       ? '<span class="status-tag status-explore">生涯探索期</span>'
       : '';
