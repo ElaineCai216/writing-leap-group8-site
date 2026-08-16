@@ -1171,6 +1171,59 @@ a { color: inherit; text-decoration: none; }
   .cards-grid { grid-template-columns: 1fr; max-width: 280px; }
 }
 
+
+/* ============================================================
+   背景音乐控制按钮
+   ============================================================ */
+.music-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E8679C, #9B5DE5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(72, 40, 96, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 30px rgba(72, 40, 96, 0.45);
+}
+
+.music-toggle .music-icon {
+  display: inline-block;
+  font-size: 18px;
+}
+
+.music-toggle.playing .music-icon {
+  animation: musicSpin 2.4s linear infinite;
+}
+
+@keyframes musicSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .music-toggle {
+    right: 14px;
+    bottom: 16px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
 /* 减少动效偏好 */
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

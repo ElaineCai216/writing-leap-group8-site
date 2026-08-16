@@ -94,6 +94,88 @@ function initSfx() {
   });
 }
 
+
+// ============================================================
+// 首页背景视频：始终自动循环播放，不暂停
+// ============================================================
+function initHeroVideo() {
+  const v = document.querySelector('.hero-video');
+  if (!v) return;
+  v.loop = true;
+  v.muted = true;
+  v.defaultMuted = true;
+  v.playsInline = true;
+  const forcePlay = () => {
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  // 一旦被暂停/播完立即恢复播放
+  v.addEventListener('pause', forcePlay);
+  v.addEventListener('ended', forcePlay);
+  // 切回本标签页时恢复播放
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && v.paused) forcePlay();
+  });
+  forcePlay();
+}
+
+// ============================================================
+// 背景音乐（BGM）：欢快循环，可点击按钮播放/暂停
+// ============================================================
+function initBgm() {
+  const audio = document.getElementById('bgmAudio');
+  const btn = document.getElementById('musicToggle');
+  if (!audio || !btn) return;
+
+  const label = btn.querySelector('.music-label');
+  let playing = false;
+
+  const refresh = () => {
+    label.textContent = playing ? '暂停音乐' : '播放音乐';
+    btn.classList.toggle('playing', playing);
+  };
+
+  btn.addEventListener('click', () => {
+    if (playing) {
+      audio.pause();
+      playing = false;
+      try { localStorage.setItem('bgmPlaying', '0'); } catch (e) {}
+      refresh();
+    } else {
+      const p = audio.play();
+      if (p && p.then) {
+        p.then(() => {
+          playing = true;
+          try { localStorage.setItem('bgmPlaying', '1'); } catch (e) {}
+          refresh();
+        }).catch(() => {
+          playing = false;
+          refresh();
+        });
+      } else {
+        playing = true;
+        try { localStorage.setItem('bgmPlaying', '1'); } catch (e) {}
+        refresh();
+      }
+    }
+  });
+
+  // 如果上次选择了播放，第一次点击页面任意处时自动续播
+  let hadPref = false;
+  try { hadPref = localStorage.getItem('bgmPlaying') === '1'; } catch (e) {}
+  if (hadPref) {
+    const resume = () => {
+      if (audio.paused) {
+        audio.play().then(() => { playing = true; refresh(); }).catch(() => {});
+      }
+      document.removeEventListener('click', resume);
+    };
+    document.addEventListener('click', resume, { once: false });
+  }
+
+  refresh();
+}
+
 // ---------- 成员数据（兴趣小组 + 生涯探索期 以用户文档为准） ----------
 const members = [
   { name: '小树',     tag: '观察者/写作者——爱人物传记与女性主义，想复活小红书，家门口三棵玉兰树', groups: ['content', 'sports'], status: 'explore' },
@@ -455,6 +537,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
   initSmoothScroll();
   initSfx();
+  initHeroVideo();
+  initBgm();
   updateSynergyBar();
 
   const triggerBtn = document.getElementById('synergyTrigger');
