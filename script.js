@@ -123,6 +123,7 @@ function initHeroVideo() {
     }
   };
 
+  v.addEventListener('loadedmetadata', forcePlay);
   v.addEventListener('loadeddata', forcePlay);
   v.addEventListener('canplay', forcePlay);
   v.addEventListener('play', () => { playing = true; });
@@ -136,7 +137,6 @@ function initHeroVideo() {
   document.addEventListener('pointerdown', onGesture);
   document.addEventListener('touchstart', onGesture);
 
-  v.load();
   forcePlay();
   // 多轮兜底：数据未就绪或策略拦截时反复重试
   setTimeout(forcePlay, 1200);
@@ -229,6 +229,15 @@ function showPage(i) {
   const nav = document.getElementById('topNav');
   if (nav) nav.classList.toggle('scrolled', i >= 2);
 
+  // 页标签（导航）高亮当前页面并变色
+  const NAV_PAGE = { 2: '#about', 3: '#works', 4: '#highlights', 5: '#connect' };
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const activeHref = NAV_PAGE[i];
+  if (activeHref) {
+    const a = document.querySelector('.nav-links a[href="' + activeHref + '"]');
+    if (a) a.classList.add('active');
+  }
+
   // “点击屏幕任意位置继续”提示：首页/我们是谁/角色卡组/核心特点显示
   const cont = document.getElementById('pageContinue');
   if (cont) cont.style.display = (i === 0 || (i >= 2 && i <= 4)) ? 'flex' : 'none';
@@ -261,6 +270,30 @@ function initPagination() {
   if (logo) logo.addEventListener('click', () => showPage(0));
   const homeBtn = document.getElementById('homeBtn');
   if (homeBtn) homeBtn.addEventListener('click', () => showPage(0));
+
+  // 触摸滑动切换页面：左滑下一页 / 右滑上一页
+  let touchX = null, touchY = null;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches[0]) {
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (touchX === null || !e.changedTouches || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = null; touchY = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if (dx < 0) {
+      // 左滑 → 下一页
+      if (pageIndex === 0) startIntro();
+      else if (pageIndex >= 2 && pageIndex < 5) showPage(pageIndex + 1);
+    } else if (dx > 0 && pageIndex >= 2) {
+      // 右滑 → 上一页
+      showPage(pageIndex - 1);
+    }
+  }, { passive: true });
 
   // 初始状态
   showPage(0);

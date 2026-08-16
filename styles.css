@@ -107,8 +107,13 @@ a { color: inherit; text-decoration: none; }
   position: relative;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: #E8679C;
+}
+
+.nav-links a.active::after {
+  width: 100%;
 }
 
 .nav-links a::after {
