@@ -176,6 +176,82 @@ function initBgm() {
   refresh();
 }
 
+
+// ============================================================
+// 分页系统：一页一屏，点击任意位置切换到下一页
+// ============================================================
+const PAGE_IDS = ['pageIntro', 'pageSplash', 'pageAbout', 'pageWorks', 'pageHighlights', 'pageConnect'];
+let pageIndex = 0;
+let introStarted = false;
+
+function showPage(i) {
+  if (i < 0 || i >= PAGE_IDS.length || i === pageIndex) return;
+  const cur = document.getElementById(PAGE_IDS[pageIndex]);
+  const nxt = document.getElementById(PAGE_IDS[i]);
+  if (cur) cur.classList.remove('active');
+  if (nxt) {
+    nxt.classList.add('active');
+    nxt.scrollTop = 0;
+    // 强制点亮本页的入场动画元素
+    nxt.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+  }
+  pageIndex = i;
+
+  // 导航栏：内容页显示半透明背景
+  const nav = document.getElementById('topNav');
+  if (nav) nav.classList.toggle('scrolled', i >= 2);
+
+  // “点击屏幕任意位置继续”提示：首页/我们是谁/角色卡组/核心特点显示
+  const cont = document.getElementById('pageContinue');
+  if (cont) cont.style.display = (i === 0 || (i >= 2 && i <= 4)) ? 'flex' : 'none';
+}
+
+function initPagination() {
+  // 点击任意位置切换下一页（交互控件除外）
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest('button, a, .member-card, .diff-card, .role-card, .music-toggle, .synergy-modal, .contact-modal, .page-continue')) return;
+    if (pageIndex === 0) { startIntro(); return; }
+    if (pageIndex === 1) return; // 过渡页自动播放
+    if (pageIndex < 5) showPage(pageIndex + 1);
+  }, true);
+
+  // 顶部导航：跳转到对应页面
+  const NAV_MAP = { '#about': 2, '#works': 3, '#highlights': 4, '#connect': 5 };
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = NAV_MAP[a.getAttribute('href')];
+      if (typeof target === 'number') showPage(target);
+    });
+  });
+  const logo = document.querySelector('.nav-logo');
+  if (logo) logo.addEventListener('click', () => showPage(0));
+
+  // 初始状态
+  showPage(0);
+}
+
+// 首页：点击后 “8” 旋转 90° 变 “∞” → 进入过渡页 → 停留3秒 → 我们是谁
+function startIntro() {
+  if (introStarted) return;
+  introStarted = true;
+  const eight = document.querySelector('.intro-eight');
+  if (eight) eight.classList.add('rotated');
+  playFlipSfx();
+  setTimeout(() => {
+    showPage(1); // 过渡页
+    setTimeout(() => {
+      const splash = document.getElementById('pageSplash');
+      if (splash) splash.classList.add('leaving');
+      setTimeout(() => {
+        if (splash) splash.classList.remove('leaving');
+        showPage(2); // 我们是谁
+      }, 900);
+    }, 3000);
+  }, 950);
+}
+
 // ---------- 成员数据（兴趣小组 + 生涯探索期 以用户文档为准） ----------
 const members = [
   { name: '小树',     tag: '观察者/写作者——爱人物传记与女性主义，想复活小红书，家门口三棵玉兰树', groups: ['content', 'sports'], status: 'explore' },
@@ -512,21 +588,6 @@ function initNavScroll() {
   }, { passive: true });
 }
 
-// ---------- 平滑滚动（锚点） ----------
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('href');
-      if (targetId === '#') return;
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-}
-
 // ---------- 初始化 ----------
 document.addEventListener('DOMContentLoaded', () => {
   renderMembers('all');
@@ -535,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCTA();
   initBarAnimation();
   initNavScroll();
-  initSmoothScroll();
+  initPagination();
   initSfx();
   initHeroVideo();
   initBgm();

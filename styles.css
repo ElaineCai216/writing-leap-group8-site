@@ -903,13 +903,13 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 15%;
+  top: 3.5%;
   text-align: center;
   font-family: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', STSong, SimSun, serif;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 900;
   color: #482860;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   padding: 0 8px;
   line-height: 1.25;
   white-space: nowrap;
@@ -2209,4 +2209,123 @@ a { color: inherit; text-decoration: none; }
   font-size: 13px;
   color: #7B4B94;
   line-height: 1.6;
+}
+
+
+/* ============================================================
+   分页系统：整站一屏一页，点击切换
+   ============================================================ */
+html, body { height: 100%; overflow: hidden; }
+
+.page {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  background:
+    radial-gradient(1100px 760px at 88% -12%, rgba(224,160,64,.20), transparent 62%),
+    radial-gradient(900px 700px at -12% 112%, rgba(62,142,123,.18), transparent 60%),
+    radial-gradient(760px 560px at 112% 88%, rgba(215,111,146,.16), transparent 56%),
+    var(--cream);
+  z-index: 1;
+}
+.page.active { opacity: 1; pointer-events: auto; }
+.page-intro, .page-splash { overflow: hidden; }
+
+/* 首页 Intro */
+.page-intro .hero-video { z-index: 0; }
+.page-intro .hero-overlay { z-index: 1; }
+.page-intro .hero-stickers { z-index: 2; }
+.intro-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+}
+.intro-title {
+  font-family: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', STSong, SimSun, serif;
+  font-size: clamp(64px, 12vw, 150px);
+  font-weight: 900;
+  color: #482860;
+  letter-spacing: 6px;
+  line-height: 1.2;
+  text-shadow: 0 4px 24px rgba(255, 255, 255, 0.75);
+}
+.intro-eight {
+  display: inline-block;
+  color: #E8679C;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), color 0.6s ease, text-shadow 0.6s ease;
+}
+.intro-eight.rotated {
+  transform: rotate(90deg);
+  color: #9B5DE5;
+  text-shadow: 0 0 34px rgba(155, 93, 229, 0.65);
+}
+
+/* 过渡页 Splash */
+.page-splash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #482860 0%, #5B3A7E 60%, #7B4B94 100%);
+  transition: opacity 0.8s ease;
+}
+.page-splash.leaving { opacity: 0; }
+.splash-line {
+  font-family: 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', STSong, SimSun, serif;
+  font-size: clamp(28px, 4.6vw, 56px);
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  padding: 0 24px;
+  line-height: 1.6;
+  animation: splashFade 4.2s ease forwards;
+}
+@keyframes splashFade {
+  0%   { opacity: 0; transform: translateY(16px); }
+  10%  { opacity: 1; transform: none; }
+  76%  { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* 继续提示 */
+.page-continue {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid #E0CFF0;
+  color: #6B5B7A;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(72, 40, 96, 0.12);
+  animation: continuePulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes continuePulse {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-6px); }
+}
+
+@media (max-width: 480px) {
+  .intro-title { font-size: clamp(44px, 14vw, 64px); letter-spacing: 3px; }
+  .splash-line { font-size: clamp(22px, 6vw, 30px); }
+  .page-continue { bottom: 18px; font-size: 13px; padding: 8px 16px; }
 }

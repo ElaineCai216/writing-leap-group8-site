@@ -10,7 +10,7 @@
   <!-- 字体：站酷快乐体（展示）+ 思源黑体（正文） -->
   <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&family=ZCOOL+KuaiLe&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -32,7 +32,10 @@
 <!-- ============================================================
      区块1：首页 Hero
      ============================================================ -->
-<section class="hero" id="hero" data-screen-label="01">
+<!-- ============================================================
+     首页：单独一页
+     ============================================================ -->
+<div class="page page-intro active" id="pageIntro">
   <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="">
     <source src="assets/video/hero-bg.mp4" type="video/mp4">
   </video>
@@ -48,23 +51,24 @@
     <img src="assets/stickers/sticker03.png" alt="" class="sticker sticker-s6 sticker-float">
   </div>
 
-  <div class="hero-content">
-    <h1 class="hero-title reveal">"8"疯学 AI</h1>
-    <p class="hero-subtitle reveal reveal-delay1">
-      —— 一群「正在探索」的年轻人
-    </p>
+  <div class="intro-content">
+    <h1 class="intro-title">第<span class="intro-eight">8</span>种可能</h1>
   </div>
+</div>
 
-  <a href="#about" class="scroll-hint">
-    <span>向下滑动认识我们</span>
-    <div class="arrow"></div>
-  </a>
-</section>
+<!-- ============================================================
+     过渡页：来自一群正在探索的年轻人。
+     ============================================================ -->
+<div class="page page-splash" id="pageSplash">
+  <p class="splash-line">——来自一群正在探索的年轻人。</p>
+</div>
+
 
 <!-- ============================================================
      区块2：我们是谁
      顺序：成员墙 → 相似的你 → 不同的你
      ============================================================ -->
+<div class="page " id="pageAbout">
 <section class="section about-section" id="about" data-screen-label="02">
   <div class="container">
     <h2 class="section-title reveal">我们是谁</h2>
@@ -200,10 +204,12 @@
   <img src="assets/stickers/sticker11.png" alt="" class="sticker sticker-float sticker-float-delay2" style="top: 40%; right: 4%; width: 50px; --rotation: 15deg;">
   <img src="assets/stickers/sticker15.png" alt="" class="sticker sticker-float sticker-float-delay1" style="bottom: 15%; left: 5%; width: 45px; --rotation: -20deg;">
 </section>
+</div>
 
 <!-- ============================================================
      区块3：共创作品 / 角色卡组
      ============================================================ -->
+<div class="page " id="pageWorks">
 <section class="section works-section" id="works" data-screen-label="03">
   <div class="container">
     <h2 class="section-title reveal">角色卡组</h2>
@@ -217,7 +223,7 @@
       <div class="role-card-wrap reveal">
         <div class="role-card">
           <div class="role-card-face role-card-front">
-            <img src="assets/cards/card1v2.png" alt="提示词魔法师">
+            <img src="assets/cards/card1v3.png" alt="提示词魔法师">
             <div class="role-card-title">提示词魔法师</div>
           </div>
           <div class="role-card-face role-card-back">
@@ -230,7 +236,7 @@
       <div class="role-card-wrap reveal reveal-delay1">
         <div class="role-card">
           <div class="role-card-face role-card-front">
-            <img src="assets/cards/card2v2.png" alt="故事裁缝">
+            <img src="assets/cards/card2v3.png" alt="故事裁缝">
             <div class="role-card-title">故事裁缝</div>
           </div>
           <div class="role-card-face role-card-back">
@@ -243,7 +249,7 @@
       <div class="role-card-wrap reveal reveal-delay2">
         <div class="role-card">
           <div class="role-card-face role-card-front">
-            <img src="assets/cards/card3v2.png" alt="最后一公里质检员">
+            <img src="assets/cards/card3v3.png" alt="最后一公里质检员">
             <div class="role-card-title">最后一公里质检员</div>
           </div>
           <div class="role-card-face role-card-back">
@@ -256,7 +262,7 @@
       <div class="role-card-wrap reveal">
         <div class="role-card">
           <div class="role-card-face role-card-front">
-            <img src="assets/cards/card4v2.png" alt="知识拾荒者">
+            <img src="assets/cards/card4v3.png" alt="知识拾荒者">
             <div class="role-card-title">知识拾荒者</div>
           </div>
           <div class="role-card-face role-card-back">
@@ -269,7 +275,7 @@
       <div class="role-card-wrap reveal reveal-delay1">
         <div class="role-card">
           <div class="role-card-face role-card-front">
-            <img src="assets/cards/card5v2.png" alt="策略领航员">
+            <img src="assets/cards/card5v3.png" alt="策略领航员">
             <div class="role-card-title">策略领航员</div>
           </div>
           <div class="role-card-face role-card-back">
@@ -282,7 +288,7 @@
       <div class="role-card-wrap reveal reveal-delay2">
         <div class="role-card">
           <div class="role-card-face role-card-front">
-            <img src="assets/cards/card6v2.png" alt="视觉修辞师">
+            <img src="assets/cards/card6v3.png" alt="视觉修辞师">
             <div class="role-card-title">视觉修辞师</div>
           </div>
           <div class="role-card-face role-card-back">
@@ -305,10 +311,12 @@
   <img src="assets/stickers/sticker12.png" alt="" class="sticker sticker-float sticker-float-delay3" style="bottom: 15%; left: 6%; width: 45px; --rotation: -8deg;">
   <img src="assets/stickers/sticker16.png" alt="" class="sticker sticker-float sticker-float-delay2" style="bottom: 25%; right: 5%; width: 50px; --rotation: 10deg;">
 </section>
+</div>
 
 <!-- ============================================================
      区块4：核心特点（团队追求 + 协作约定）
      ============================================================ -->
+<div class="page " id="pageHighlights">
 <section class="section highlights-section" id="highlights" data-screen-label="04">
   <div class="container">
     <h2 class="section-title reveal">核心特点</h2>
@@ -357,10 +365,12 @@
   <img src="assets/stickers/sticker16.png" alt="" class="sticker sticker-float sticker-float-delay2" style="top: 45%; left: 2%; width: 50px; --rotation: 10deg;">
   <img src="assets/stickers/sticker10.png" alt="" class="sticker sticker-float sticker-float-delay1" style="bottom: 12%; right: 6%; width: 50px; --rotation: 12deg;">
 </section>
+</div>
 
 <!-- ============================================================
      区块5：连接我们
      ============================================================ -->
+<div class="page " id="pageConnect">
 <section class="section connect-section" id="connect" data-screen-label="05">
   <div class="container">
     <h2 class="section-title reveal">来找我们</h2>
@@ -389,6 +399,9 @@
 <footer class="footer">
   <p>写作飞跃会 高光圆桌会</p>
 </footer>
+</div>
+
+<div class="page-continue" id="pageContinue">点击屏幕任意位置继续</div>
 
 <!-- 协同 Buff 弹窗 -->
 <div class="synergy-modal" id="synergyModal">
@@ -438,6 +451,6 @@
   <span class="music-label">播放音乐</span>
 </button>
 <audio id="bgmAudio" src="assets/audio/bgm.wav" loop preload="auto"></audio>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
