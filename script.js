@@ -245,6 +245,13 @@ function showPage(i) {
   // 回到首页按钮：内容页显示
   const homeBtn = document.getElementById('homeBtn');
   if (homeBtn) homeBtn.style.display = i >= 2 ? 'flex' : 'none';
+
+  // 回到首页：重置首页动画，点击任意位置可再次继续进入下一页
+  if (i === 0) {
+    introStarted = false;
+    const eight = document.querySelector('.intro-eight');
+    if (eight) eight.classList.remove('rotated');
+  }
 }
 
 function initPagination() {
