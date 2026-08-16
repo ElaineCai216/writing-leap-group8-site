@@ -2400,10 +2400,11 @@ html, body { height: 100%; overflow: hidden; }
 }
 
 .about-slogan {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  width: fit-content;
   margin: 0 auto 44px;
   padding: 22px 34px;
   border-radius: 24px;
@@ -2603,4 +2604,46 @@ html, body { height: 100%; overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+
+/* ============================================================
+   首页标题下：原版 5 个小标签
+   ============================================================ */
+.intro-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.intro-tag {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid;
+  animation: introTagFloat 5s ease-in-out infinite;
+}
+
+.intro-tag:nth-child(2) { animation-delay: 0.5s; }
+.intro-tag:nth-child(3) { animation-delay: 1s; }
+.intro-tag:nth-child(4) { animation-delay: 1.5s; }
+.intro-tag:nth-child(5) { animation-delay: 2s; }
+
+@keyframes introTagFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+.intro-tag.tag-pink    { color: #E8679C; border-color: #FFC8DD; background: rgba(255, 200, 221, 0.35); }
+.intro-tag.tag-yellow  { color: #D4A017; border-color: #FFF3B0; background: rgba(255, 243, 176, 0.4); }
+.intro-tag.tag-cyan    { color: #2A9D8F; border-color: #BCF4F5; background: rgba(188, 244, 245, 0.4); }
+.intro-tag.tag-blue    { color: #4A6FA5; border-color: #C0D3EE; background: rgba(192, 211, 238, 0.4); }
+.intro-tag.tag-purple  { color: #7B4B94; border-color: #E0CFF0; background: rgba(224, 207, 240, 0.4); }
+
+@media (max-width: 480px) {
+  .intro-tag { font-size: 12px; padding: 6px 13px; }
 }
